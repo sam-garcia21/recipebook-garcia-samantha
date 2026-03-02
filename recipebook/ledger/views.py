@@ -1,6 +1,7 @@
 from django.shortcuts import render
-from django.views.generic import TemplateView
 from django.http import HttpResponse
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import TemplateView
 from django.views.generic.detail import DetailView
 from django.views.generic.list import ListView
 
@@ -12,6 +13,7 @@ class RecipeListView(ListView):
     template_name = "recipe_list.html"
 
 
-class RecipeDetailView(DetailView):
+class RecipeDetailView(LoginRequiredMixin, DetailView):
+    login_url = '/accounts/login/'
     model = Recipe
     template_name = "recipe_detail.html"
