@@ -4,7 +4,17 @@
         <title>Recipe Book</title>
     </head>
     <body>
-        <header>Recipe Book</header>
+        <header>
+            <p>Recipe Book</p>
+            {% if request.user.is_authenticated %}
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </header>
         {% block content %}{% endblock %}
     </body>
 </html>
