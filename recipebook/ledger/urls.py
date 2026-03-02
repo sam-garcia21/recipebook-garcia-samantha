@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import recipe_list, recipe_detail, RecipeListView, RecipeDetailView
+from .views import RecipeListView, RecipeDetailView
 
 urlpatterns = [
     path('recipes/list', RecipeListView.as_view(), name='recipe_list'),
