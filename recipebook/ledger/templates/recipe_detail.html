@@ -2,6 +2,7 @@
 
 {% block content %}
     <p> {{ recipe.name }} </p>
+    <p> {{ recipe.author.name }} </p>
     <ul>
         {% for ingredient in recipe.ingredients.all %} 
         <li> {{ ingredient.ingredient.name }}: {{ingredient.quantity}} </li>
