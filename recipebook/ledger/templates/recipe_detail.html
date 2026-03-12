@@ -8,6 +8,7 @@
         <li> {{ ingredient.ingredient.name }}: {{ingredient.quantity}} </li>
         {% endfor %}
     </ul> 
+    <p><a href="/recipe/{{recipe.pk}}/add_image">Add more images here</a></p>
     {% for image in recipe.images.all%}
     <img src="{{ image.image.url }}" alt="{{ image.description }}">
     {% endfor %}
