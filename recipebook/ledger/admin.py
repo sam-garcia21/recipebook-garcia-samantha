@@ -1,6 +1,10 @@
 from django.contrib import admin
 
-from .models import Recipe, RecipeIngredient, Ingredient
+from .models import Recipe, RecipeIngredient, RecipeImage
+
+
+class RecipeImageInline(admin.TabularInline):
+    model = RecipeImage
 
 
 class RecipeIngredientInline(admin.TabularInline):
@@ -9,7 +13,7 @@ class RecipeIngredientInline(admin.TabularInline):
 
 class RecipeAdmin(admin.ModelAdmin):
     model = Recipe
-    inlines = [RecipeIngredientInline]
+    inlines = [RecipeIngredientInline, RecipeImageInline]
 
     search_fields = ('name', 'author__name')
 
@@ -20,12 +24,10 @@ class RecipeAdmin(admin.ModelAdmin):
     fieldsets = [
         ('Details', {
             'fields': [
-                'name',
+                'name', 'author',
             ]
         })
     ]
 
 
 admin.site.register(Recipe, RecipeAdmin)
-
-# Register your models here.
